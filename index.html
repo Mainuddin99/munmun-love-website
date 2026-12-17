@@ -216,6 +216,45 @@ footer{background:#211a29;color:#edcfda;letter-spacing:.04em}
 .proposal-response.reaction-love{color:#ffd5e5!important;text-shadow:0 0 15px #ff5b9c}
 .cupid-btn{background:linear-gradient(120deg,#f7d6dc,#d9a0b2,#b77b98);color:#321c2b;letter-spacing:.01em}
 
+
+
+/* Premium love-world additions */
+.premium-section{position:relative;overflow:hidden}
+.envelope-wrap{max-width:760px;margin:28px auto;text-align:center}
+.love-envelope{position:relative;width:min(260px,72vw);height:170px;margin:18px auto 24px;border:0;background:linear-gradient(145deg,#e7a0b7,#b85a7d);border-radius:12px;box-shadow:0 22px 48px #3b1a2a33;cursor:pointer;overflow:hidden}
+.love-envelope:before{content:"";position:absolute;inset:0;background:linear-gradient(145deg,transparent 49%,#f7d4df 50%) left bottom/50% 100% no-repeat,linear-gradient(215deg,transparent 49%,#f0bfd0 50%) right bottom/50% 100% no-repeat}
+.love-envelope:after{content:"♥";position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);font-size:3.4rem;color:#fff0f5;text-shadow:0 5px 15px #7d294d66;z-index:2}
+.envelope-flap{position:absolute;inset:0 0 auto;height:58%;background:linear-gradient(145deg,#f4c7d5,#d77f9d);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .65s;z-index:3}
+.love-envelope.open .envelope-flap{transform:rotateX(180deg)}
+.secret-letter{display:none;text-align:left;background:#fffaf6;border:1px solid #e9cbd3;border-radius:8px 28px 8px 28px;padding:clamp(24px,5vw,42px);box-shadow:0 22px 55px #46233518;animation:pop .65s ease both}
+.secret-letter.show{display:block}
+.secret-letter p{font:1.05rem/1.9 Georgia,serif;color:#583b49}
+.rose-rain-panel,.music-card{max-width:760px;margin:28px auto;padding:clamp(24px,5vw,38px);border-radius:24px;background:linear-gradient(145deg,#3b243c,#21182d);color:#fff0f6;text-align:center;box-shadow:0 22px 60px #21132622}
+.rose-rain-panel h3,.music-card h3{font-size:1.55rem;font-weight:500;margin:0 0 10px}
+.rose-rain-panel p,.music-card p{font: .96rem/1.7 Arial,sans-serif;color:#edccda}
+.rose-rain-btn,.music-action{border:0;border-radius:999px;padding:14px 24px;background:linear-gradient(120deg,#ffd1df,#df8ba8);color:#392032;font-weight:700;cursor:pointer;box-shadow:0 10px 28px #10091466}
+.music-file{display:block;max-width:100%;margin:18px auto;color:#f9dce7;font: .9rem Arial,sans-serif}
+.music-status{min-height:24px;color:#f8dce6;font: .9rem Arial,sans-serif}
+.open-when-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:30px auto;max-width:950px}
+.open-when-card{border:1px solid #e9d0d7;border-radius:20px;background:#fffaf6;padding:22px 18px;text-align:center;box-shadow:0 15px 38px #51303a10;cursor:pointer;transition:transform .25s}
+.open-when-card:hover{transform:translateY(-5px)}
+.open-when-card span{font-size:2rem;display:block;margin-bottom:10px}
+.open-when-card h3{font-size:1.05rem;color:#71334e;margin:0}
+.open-when-note{display:none;grid-column:1/-1;background:#fff;border:1px solid #e9d0d7;border-radius:20px;padding:26px;text-align:center;color:#604453;font:1.05rem/1.8 Georgia,serif;box-shadow:0 15px 38px #51303a10}
+.open-when-note.show{display:block;animation:pop .4s ease both}
+.final-surprise{background:radial-gradient(circle at 50% 35%,#63324f,#2a1b35 65%,#171321)!important;color:#fff;text-align:center;min-height:440px;display:grid;place-items:center}
+.final-surprise .section-title{color:#ffe8f0}
+.final-surprise .sub{color:#f3d1df}
+.firework-field{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.firework{position:absolute;width:8px;height:8px;border-radius:50%;background:#ffd4e2;box-shadow:0 0 12px 5px #ff8bb455;animation:fireworkPop 1.5s ease-out forwards}
+@keyframes fireworkPop{0%{transform:scale(.1);opacity:0}15%{opacity:1}100%{transform:scale(16);opacity:0}}
+.final-message{display:none;max-width:720px;margin:24px auto 0;padding:28px;border:1px solid #ffd6e655;border-radius:24px;background:#ffffff12;backdrop-filter:blur(8px);font:clamp(1.2rem,3vw,1.8rem)/1.7 Georgia,serif;color:#fff0f6}
+.final-message.show{display:block;animation:pop .7s ease both}
+.rose-petal{position:fixed;top:-50px;z-index:999;pointer-events:none;font-size:clamp(20px,4vw,34px);animation:roseFall var(--fall,6s) linear forwards}
+@keyframes roseFall{to{transform:translate3d(var(--drift,40px),110vh,0) rotate(520deg);opacity:.15}}
+@media(max-width:650px){.open-when-grid{grid-template-columns:1fr 1fr}.open-when-card{padding:18px 12px}}
+@media(max-width:420px){.open-when-grid{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
@@ -275,6 +314,23 @@ footer{background:#211a29;color:#edcfda;letter-spacing:.04em}
  </div>
 </section>
 
+<section class="premium-section" id="roseRainSection">
+ <div class="wrap">
+  <div class="rose-rain-panel">
+   <h3>A sky full of roses, just for you 🌹</h3>
+   <p>Tap the button and let a little garden of love fall around you.</p>
+   <button class="rose-rain-btn" id="roseRainButton" type="button">Make It Rain Roses 🌹</button>
+  </div>
+  <div class="music-card">
+   <h3>Our little love song 🎵</h3>
+   <p>Choose a song from your device and play it here. Your song stays on your device; it is not uploaded.</p>
+   <input class="music-file" id="loveSongFile" type="file" accept="audio/*" aria-label="Choose a song from your device">
+   <audio id="loveSong" controls style="width:min(100%,520px);display:block;margin:12px auto"></audio>
+   <p class="music-status" id="musicStatus" aria-live="polite">Choose your favourite song to begin. 💗</p>
+  </div>
+ </div>
+</section>
+
 <section id="letter">
  <div class="wrap">
   <h2 class="section-title">A letter from my heart</h2>
@@ -291,8 +347,21 @@ footer{background:#211a29;color:#edcfda;letter-spacing:.04em}
  </div>
 </section>
 
-
-
+<section class="premium-section" id="secretLetterSection">
+ <div class="wrap">
+  <h2 class="section-title">A little secret, sealed with love 💌</h2>
+  <p class="sub">Munmun, tap the envelope when your heart is ready.</p>
+  <div class="envelope-wrap">
+   <button class="love-envelope" id="loveEnvelope" type="button" aria-label="Open your secret love letter"><span class="envelope-flap"></span></button>
+   <article class="secret-letter" id="secretLetter">
+    <p>My sweetest Munmun,</p>
+    <p>If I could send you one thing right now, it would be a little reminder that you matter so much. Even on the quiet days, even when words are hard to find, you are someone I am grateful to have in my life.</p>
+    <p>I hope we keep learning, laughing, growing, and making memories together. You deserve kindness, patience, respect, and a love that feels safe.</p>
+    <p>With all my heart,<br><strong>Main Uddin ❤️</strong></p>
+   </article>
+  </div>
+ </div>
+</section>
 
 <section id="pocket-universe">
  <div class="wrap">
@@ -320,6 +389,22 @@ footer{background:#211a29;color:#edcfda;letter-spacing:.04em}
    <article class="promise-card reveal"><span class="emoji">🌷</span><h3>I'll listen</h3><p>Your thoughts, dreams, and feelings will always matter to me.</p></article>
    <article class="promise-card reveal"><span class="emoji">🤝</span><h3>I'll stand by you</h3><p>In happy moments and difficult ones, I'll keep cheering for you.</p></article>
    <article class="promise-card reveal"><span class="emoji">💗</span><h3>I'll keep choosing us</h3><p>I'll keep making time for laughter, memories, and little surprises.</p></article>
+  </div>
+ </div>
+</section>
+
+<section class="premium-section" id="openWhenSection">
+ <div class="wrap">
+  <h2 class="section-title">Open When... 💝</h2>
+  <p class="sub">Little reminders for different kinds of days. Choose one whenever you need it.</p>
+  <div class="open-when-grid">
+   <button class="open-when-card" data-open-note="miss" type="button"><span>🥺</span><h3>When you miss me</h3></button>
+   <button class="open-when-card" data-open-note="sad" type="button"><span>🌷</span><h3>When you feel sad</h3></button>
+   <button class="open-when-card" data-open-note="hug" type="button"><span>🫂</span><h3>When you need a hug</h3></button>
+   <button class="open-when-card" data-open-note="smile" type="button"><span>😊</span><h3>When you need a smile</h3></button>
+   <button class="open-when-card" data-open-note="dream" type="button"><span>✨</span><h3>When you doubt yourself</h3></button>
+   <button class="open-when-card" data-open-note="love" type="button"><span>❤️</span><h3>When you need love</h3></button>
+   <div class="open-when-note" id="openWhenNote" aria-live="polite">Choose a little note above. ❤️</div>
   </div>
  </div>
 </section>
@@ -399,6 +484,15 @@ footer{background:#211a29;color:#edcfda;letter-spacing:.04em}
    <p>No matter how busy life gets, I hope we never stop making time for each other. I am cheering for you, believing in you, and sending you a thousand hugs.</p>
    <div class="signature">I love you, Afrin Jahan Munmun! ❤️</div>
   </div>
+ </div>
+</section>
+<section class="final-surprise" id="finalSurprise">
+ <div class="firework-field" id="fireworkField" aria-hidden="true"></div>
+ <div class="wrap" style="position:relative;z-index:1">
+  <h2 class="section-title">One Last Surprise, Munmun ✨</h2>
+  <p class="sub">A little universe, a thousand feelings, and one person who makes it all brighter.</p>
+  <button class="primary" id="finalSurpriseButton" type="button">Open Your Final Surprise 🎆</button>
+  <div class="final-message" id="finalMessage">Munmun, I don't need a perfect world. I just need you in mine. Every love story is special, but ours is my favourite. Forever yours, Main Uddin. ❤️</div>
  </div>
 </section>
 <footer>Made with <span class="spark">♥</span> by Main Uddin, especially for Munmun.</footer>
@@ -501,6 +595,61 @@ if(cupidScene&&cupidButton){
   document.getElementById('cupidCaption').textContent='Straight from my heart to yours, Munmun. I am yours in every little way. 💗';
  });
 }
+
+
+/* Premium interactions */
+document.getElementById('loveEnvelope')?.addEventListener('click',()=>{
+ const env=document.getElementById('loveEnvelope');
+ env.classList.add('open');
+ document.getElementById('secretLetter').classList.add('show');
+ env.setAttribute('aria-expanded','true');
+});
+document.getElementById('roseRainButton')?.addEventListener('click',()=>{
+ const petals=['🌹','🌸','🌷','💗','🌺','🩷'];
+ for(let i=0;i<65;i++)setTimeout(()=>{
+  const p=document.createElement('span');p.className='rose-petal';
+  p.textContent=petals[Math.floor(Math.random()*petals.length)];
+  p.style.left=Math.random()*100+'vw';
+  p.style.setProperty('--fall',(4+Math.random()*5)+'s');
+  p.style.setProperty('--drift',((Math.random()-.5)*220)+'px');
+  document.body.appendChild(p);setTimeout(()=>p.remove(),9500);
+ },i*35);
+});
+const songPicker=document.getElementById('loveSongFile');
+const loveSong=document.getElementById('loveSong');
+let selectedSongUrl='';
+songPicker?.addEventListener('change',()=>{
+ if(selectedSongUrl)URL.revokeObjectURL(selectedSongUrl);
+ const file=songPicker.files?.[0];
+ if(!file){document.getElementById('musicStatus').textContent='Choose a song to play. 💗';return;}
+ selectedSongUrl=URL.createObjectURL(file);
+ loveSong.src=selectedSongUrl;
+ document.getElementById('musicStatus').textContent='Your song is ready. Press play and enjoy. 🎶';
+});
+const openNotes={
+ miss:'Close your eyes for a second and imagine my biggest hug. Distance cannot change how much you mean to me. ❤️',
+ sad:'You do not have to pretend to be okay every moment. Take a breath, be gentle with yourself, and remember that brighter days can come. 🌷',
+ hug:'Imagine me wrapping you in the warmest hug and reminding you that you are precious. 🫂',
+ smile:'Think of one silly little moment that made you laugh. I hope I get to add many more to your collection. 😊',
+ dream:'You are capable of more than you sometimes believe. Keep going at your own pace; I will always cheer for you. ✨',
+ love:'You are appreciated, respected, and loved. Never forget how special you are to me. ❤️'
+};
+document.querySelectorAll('[data-open-note]').forEach(card=>card.addEventListener('click',()=>{
+ const note=document.getElementById('openWhenNote');
+ note.textContent=openNotes[card.dataset.openNote]||'You are loved, Munmun. ❤️';
+ note.classList.add('show');
+}));
+document.getElementById('finalSurpriseButton')?.addEventListener('click',()=>{
+ document.getElementById('finalMessage').classList.add('show');
+ const field=document.getElementById('fireworkField');
+ for(let i=0;i<24;i++)setTimeout(()=>{
+  const f=document.createElement('span');f.className='firework';
+  f.style.left=(8+Math.random()*84)+'%';f.style.top=(8+Math.random()*78)+'%';
+  field.appendChild(f);setTimeout(()=>f.remove(),1700);
+ },i*120);
+ showReactions(['💖','✨','💕','🌹','🥰'],36);
+ document.getElementById('finalSurpriseButton').textContent='Forever yours, Munmun ❤️';
+});
 
 const sweetWords=["You are my favourite person. ❤️","Every day is sweeter with you. 🌷","My heart keeps choosing you. 💗"];
 let wordIndex=0;
