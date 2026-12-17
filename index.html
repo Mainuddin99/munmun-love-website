@@ -73,6 +73,20 @@ footer{text-align:center;padding:40px 20px;color:#9a536b;font: .9rem Arial,sans-
 @media(max-width:650px){.promise-grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
 
+
+/* Munmun's one-of-a-kind pocket universe */
+.universe{background:radial-gradient(ellipse at 50% 0%,#55316f,#21152f 68%,#170f25);color:#fff;border-radius:30px;padding:clamp(28px,6vw,55px);max-width:900px;margin:auto;position:relative;overflow:hidden;box-shadow:0 22px 60px #35112d30}
+.universe .section-title{color:#ffe0ed}
+.universe .sub{color:#f4cddd}
+.star-field{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:30px auto;max-width:620px}
+.star-pick{border:1px solid #ffffff45;background:#ffffff12;color:#ffe6f0;border-radius:18px;min-height:88px;font-size:1.9rem;cursor:pointer;transition:transform .25s,background .25s;animation:twinkle 2.8s ease-in-out infinite}
+.star-pick:nth-child(2n){animation-delay:.7s}.star-pick:hover,.star-pick:focus{transform:translateY(-5px) scale(1.06);background:#ffffff28}
+@keyframes twinkle{50%{filter:brightness(1.5);text-shadow:0 0 18px #ffd4ec}}
+.star-note{min-height:112px;max-width:650px;margin:20px auto 0;padding:25px;border-radius:20px;background:#ffffff12;border:1px solid #ffffff35;text-align:center;display:grid;place-items:center}
+.star-note p{font:1.08rem/1.8 Arial,sans-serif;color:#fff0f6;margin:0}
+.universe-hint{text-align:center;font: .86rem Arial,sans-serif;color:#e9bdd2}
+@media(max-width:520px){.star-field{grid-template-columns:repeat(3,minmax(0,1fr))}.star-pick{min-height:72px}}
+
 </style>
 </head>
 <body>
@@ -103,6 +117,25 @@ footer{text-align:center;padding:40px 20px;color:#9a536b;font: .9rem Arial,sans-
 </section>
 
 
+
+
+<section id="pocket-universe">
+ <div class="wrap">
+  <div class="universe">
+   <h2 class="section-title">Munmun's Little Universe ✨</h2>
+   <p class="sub">I could give you the whole sky, but first, choose a star. Each one is hiding a little message from me.</p>
+   <div class="star-field" aria-label="Choose a star to reveal a message">
+    <button class="star-pick" type="button" data-note="If I could pause one moment, it would be a moment when you are smiling. 🌷" aria-label="Star one">✦</button>
+    <button class="star-pick" type="button" data-note="You make ordinary days feel like a beautiful little adventure. 💗" aria-label="Star two">✧</button>
+    <button class="star-pick" type="button" data-note="Wherever life takes us, I hope we keep finding our way back to each other. 🧭" aria-label="Star three">✦</button>
+    <button class="star-pick" type="button" data-note="You never have to be perfect with me. Just be yourself — that's my favourite you. 🫶" aria-label="Star four">✧</button>
+    <button class="star-pick" type="button" data-note="One day, we'll look back at these little moments and smile at how our story began. 🌙" aria-label="Star five">✦</button>
+   </div>
+   <p class="universe-hint">Tap a star to discover its secret 💫</p>
+   <div class="star-note" aria-live="polite"><p id="starMessage">Your first little secret is waiting among the stars… ❤️</p></div>
+  </div>
+ </div>
+</section>
 
 <section id="promises">
  <div class="wrap">
@@ -175,6 +208,17 @@ footer{text-align:center;padding:40px 20px;color:#9a536b;font: .9rem Arial,sans-
 </section>
 <footer>Made with <span class="spark">♥</span> by Main Uddin, especially for Munmun.</footer>
 <script>
+
+
+document.querySelectorAll('.star-pick').forEach(star=>{
+ star.addEventListener('click',()=>{
+  const box=document.getElementById('starMessage');
+  box.style.opacity='0';
+  setTimeout(()=>{box.textContent=star.dataset.note;box.style.opacity='1';},180);
+  document.querySelectorAll('.star-pick').forEach(s=>s.setAttribute('aria-pressed','false'));
+  star.setAttribute('aria-pressed','true');
+ });
+});
 
 const sweetWords=["You are my favourite person. ❤️","Every day is sweeter with you. 🌷","My heart keeps choosing you. 💗"];
 let wordIndex=0;
