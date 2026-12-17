@@ -148,6 +148,20 @@ footer{background:#211a29;color:#edcfda;letter-spacing:.04em}
 .cupid-btn{margin-top:15px;background:linear-gradient(120deg,#ffc1d3,#e47a9e);color:#3b1d30;border:0;border-radius:999px;padding:14px 25px;font-weight:700;cursor:pointer;box-shadow:0 10px 30px #10081466}
 @media(prefers-reduced-motion:reduce){.cupid-heart,.cupid-scene.playing .cupid-arrow,.cupid-scene.playing .cupid-burst{animation:none}}
 
+/* Stronger, clearer Cupid scene */
+.cupid-scene{background:radial-gradient(ellipse at 50% 42%,#713653 0%,#40213f 48%,#171321 100%)!important;background-color:#24172e!important;color:#fff4f8!important;isolation:isolate}
+.cupid-scene:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 15% 20%,#ff9fbe22 0 2px,transparent 3px),radial-gradient(circle at 82% 72%,#ffd6e622 0 2px,transparent 3px);background-size:95px 95px}
+.cupid-scene .section-title{color:#fff0f6!important;text-shadow:0 3px 22px #ff6b9877}
+.cupid-scene .sub,.cupid-scene .cupid-caption{color:#ffe1ec!important}
+.cupid-stage{height:clamp(300px,42vw,390px);max-width:900px;overflow:hidden}
+.cupid-heart{font-size:clamp(10rem,28vw,15rem);line-height:1;color:#ff4f8b;text-shadow:0 0 18px #ff79a9,0 0 48px #ff3d8177;filter:drop-shadow(0 0 30px #ff3d81aa)}
+.cupid-arrow{font-size:clamp(6rem,15vw,9rem);line-height:1;color:#ffd5e2;text-shadow:0 0 12px #ff6b98,0 8px 20px #08040d;filter:drop-shadow(0 0 18px #ff8eae);white-space:nowrap}
+@keyframes arrowFlight{0%{left:-28%;top:42%;opacity:0;transform:rotate(0deg) scale(.72)}12%{opacity:1}68%{left:42%;top:42%;opacity:1;transform:rotate(0deg) scale(1.12)}78%{left:50%;top:42%;opacity:0;transform:rotate(0deg) scale(.85)}100%{left:50%;top:42%;opacity:0}}
+.cupid-burst{font-size:clamp(2.5rem,6vw,4rem)}
+.cupid-btn{font-size:1rem;padding:16px 30px}
+@media(max-width:520px){.cupid-stage{height:290px}.cupid-heart{font-size:clamp(9rem,42vw,12rem)}.cupid-arrow{font-size:clamp(5rem,22vw,7rem)}}
+
+
 
 /* First-screen proposal */
 .proposal-screen{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:22px;background:radial-gradient(circle at 50% 35%,#6c3556 0%,#321d39 55%,#171321 100%);color:#fff;text-align:center;overflow:hidden;transition:opacity .75s ease,visibility .75s ease}
