@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ff477e">
+<title>For Afrin Jahan Munmun ❤️</title>
+<style>
+:root{--pink:#ff6b9a;--deep:#c9184a;--cream:#fff5f7;--ink:#64152e}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:linear-gradient(145deg,#fff0f4,#ffe0e9 48%,#fff7f8);overflow-x:hidden}
+button{font:inherit}
+.hero{min-height:100svh;display:grid;place-items:center;text-align:center;padding:48px 20px;position:relative;isolation:isolate;overflow:hidden}
+.glow{position:absolute;width: min(78vw,650px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#ff9fbd66,transparent 68%);z-index:-1;animation:breathe 5s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.12);opacity:.65}}
+.eyebrow{font:600 .78rem Arial,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:#b52c59}
+h1{font-size:clamp(2.8rem,9vw,6.6rem);line-height:.98;margin:22px 0;color:var(--deep);font-weight:500;text-shadow:0 8px 28px #c9184a20}
+h1 span{display:block;font-size:.43em;letter-spacing:.08em;margin-top:18px;color:#9d244d}
+.lead{font:1.08rem/1.8 Arial,sans-serif;max-width:600px;margin:24px auto;color:#7d3650}
+.primary,.secondary{border:0;border-radius:999px;padding:15px 25px;cursor:pointer;transition:.25s;box-shadow:0 10px 24px #c9184a25}
+.primary{background:linear-gradient(120deg,#ff6b9a,#d91e55);color:white}
+.primary:hover,.secondary:hover{transform:translateY(-3px) scale(1.02)}
+.secondary{background:#fff;color:var(--deep);border:1px solid #ffc1d2}
+section{padding:80px 20px}
+.wrap{max-width:980px;margin:auto}
+.section-title{text-align:center;font-size:clamp(2rem,5vw,3.5rem);font-weight:500;color:var(--deep);margin:0 0 14px}
+.sub{text-align:center;font:1rem/1.7 Arial,sans-serif;color:#875064;margin:0 auto 36px;max-width:650px}
+.letter{background:#fffafc;border:1px solid #ffd1df;border-radius:26px;padding:clamp(25px,6vw,55px);max-width:760px;margin:auto;box-shadow:0 20px 60px #a51e4910;position:relative}
+.letter:before{content:'♥';position:absolute;right:25px;top:15px;color:#ffb1c8;font-size:2rem}
+.letter p{font-size:1.12rem;line-height:1.95;margin:0 0 17px}
+.signature{font-style:italic;color:var(--deep);font-size:1.35rem;margin-top:25px}
+.counter{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:35px auto}
+.unit{min-width:105px;padding:20px 16px;border-radius:20px;background:#fff;border:1px solid #ffd1df;text-align:center;box-shadow:0 12px 30px #a51e4910}
+.unit strong{display:block;font:700 clamp(1.8rem,5vw,2.7rem) Arial,sans-serif;color:var(--deep)}
+.unit span{font: .75rem Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;color:#9d5a70}
+.surprise{text-align:center;background:linear-gradient(145deg,#ffe1eb,#fff4f7);border-top:1px solid #ffd2df;border-bottom:1px solid #ffd2df}
+.hidden-message{display:none;max-width:700px;margin:30px auto 0;padding:30px;background:#fff;border-radius:24px;box-shadow:0 15px 45px #c9184a18;animation:pop .6s ease both}
+.hidden-message.show{display:block}
+@keyframes pop{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+.hidden-message p{font-size:1.2rem;line-height:1.8}
+footer{text-align:center;padding:40px 20px;color:#9a536b;font: .9rem Arial,sans-serif}
+.heart{position:fixed;bottom:-40px;pointer-events:none;z-index:5;animation:floatUp linear forwards;opacity:.8}
+@keyframes floatUp{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+.spark{display:inline-block;animation:pulse 1.6s infinite}
+@keyframes pulse{50%{transform:scale(1.25)}}
+@media(max-width:520px){section{padding:62px 17px}.unit{min-width:calc(50% - 8px)}.letter p{font-size:1.03rem}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+
+.photo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;max-width:850px;margin:0 auto}
+.photo-card{margin:0;padding:10px;background:#fff;border:1px solid #ffd1df;border-radius:22px;box-shadow:0 16px 42px #a51e4915;overflow:hidden}
+.photo-card img{display:block;width:100%;height:460px;object-fit:cover;object-position:center;border-radius:15px;cursor:zoom-in;transition:transform .35s}
+.photo-card img:hover{transform:scale(1.025)}
+.photo-card figcaption{text-align:center;padding:15px 8px 8px;color:#a52c56;font-size:1.08rem;font-style:italic}
+#photoLightbox{position:fixed;inset:0;background:#240813ed;z-index:20;display:none;align-items:center;justify-content:center;padding:18px}
+#photoLightbox.open{display:flex}
+#photoLightbox img{max-width:95vw;max-height:90svh;object-fit:contain;border-radius:12px;box-shadow:0 12px 50px #0008}
+#photoLightbox button{position:absolute;top:18px;right:20px;border:0;background:#fff;color:#9e1745;border-radius:50%;width:44px;height:44px;font-size:1.5rem;cursor:pointer}
+@media(max-width:620px){.photo-grid{grid-template-columns:1fr;max-width:440px}.photo-card img{height:auto;max-height:620px;object-fit:contain}.photo-card img:hover{transform:none}}
+
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="glow"></div>
+  <div>
+    <div class="eyebrow">A little corner of my heart</div>
+    <h1>For Afrin Jahan Munmun<span>with all my love</span></h1>
+    <p class="lead">Some people make ordinary days feel magical. You are that beautiful feeling in my life. This little website is just for you. <span class="spark">♥</span></p>
+    <button class="primary" onclick="document.querySelector('#letter').scrollIntoView({behavior:'smooth'})">Open your love letter 💌</button>
+  </div>
+</header>
+
+<section id="letter">
+ <div class="wrap">
+  <h2 class="section-title">A letter from my heart</h2>
+  <p class="sub">A few words for the person who makes my world brighter.</p>
+  <article class="letter">
+   <p>My dearest Munmun,</p>
+   <p>I may not always find the perfect words, but I hope you always know how special you are to me. Your smile can turn a difficult day into a beautiful one, and even the smallest moments become precious when they are connected to you.</p>
+   <p>Thank you for being part of my story. I want to keep making memories with you, sharing laughter, supporting each other, and choosing each other through all the little chapters still waiting for us.</p>
+   <p>Whenever you need a reminder, come back to this page: you are loved, appreciated, and truly special to me.</p>
+   <div class="signature">Forever sending you love,<br>Main Uddin ❤️</div>
+  </article>
+ </div>
+</section>
+
+
+<section id="memories">
+ <div class="wrap">
+  <h2 class="section-title">Our Beautiful Memories 📸</h2>
+  <p class="sub">Two moments, one beautiful story. Every picture holds a little piece of us. ❤️</p>
+  <div class="photo-grid">
+   <figure class="photo-card">
+    <img src="couple-photo-1.jpg" alt="Main Uddin and Afrin Jahan Munmun together">
+    <figcaption>My favourite view is us. 💗</figcaption>
+   </figure>
+   <figure class="photo-card">
+    <img src="couple-photo-2.webp" alt="A sweet close-up memory of Main Uddin and Afrin Jahan Munmun">
+    <figcaption>One smile, a thousand memories. 🌷</figcaption>
+   </figure>
+  </div>
+  <p class="sub" style="margin-top:22px">Tap any photo to see it larger.</p>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <h2 class="section-title">Our little timeline <span class="spark">♡</span></h2>
+  <p class="sub">Since May 9, 2026 — every day is another page in our story.</p>
+  <div class="counter" aria-live="polite">
+   <div class="unit"><strong id="days">—</strong><span>Days together</span></div>
+   <div class="unit"><strong id="hours">—</strong><span>Hours</span></div>
+   <div class="unit"><strong id="minutes">—</strong><span>Minutes</span></div>
+   <div class="unit"><strong id="seconds">—</strong><span>Seconds</span></div>
+  </div>
+  <p class="sub">And hopefully, countless beautiful moments still to come. 💗</p>
+ </div>
+</section>
+
+<section class="surprise">
+ <div class="wrap">
+  <h2 class="section-title">One more little surprise…</h2>
+  <p class="sub">There is something I want you to remember. Tap below when you're ready.</p>
+  <button class="primary" id="surpriseBtn">Tap for your surprise 💝</button>
+  <div class="hidden-message" id="secret">
+   <div style="font-size:3rem">💖🌷💖</div>
+   <p><strong>Munmun, you are my favourite notification, my sweetest thought, and one of the loveliest parts of my life.</strong></p>
+   <p>No matter how busy life gets, I hope we never stop making time for each other. I am cheering for you, believing in you, and sending you a thousand hugs.</p>
+   <div class="signature">I love you, Afrin Jahan Munmun! ❤️</div>
+  </div>
+ </div>
+</section>
+<footer>Made with <span class="spark">♥</span> by Main Uddin, especially for Munmun.</footer>
+<script>
+const start = new Date('2026-05-09T00:00:00');
+function updateCounter(){
+ const now=new Date();
+ let diff=Math.max(0,now-start);
+ const day=Math.floor(diff/86400000); diff%=86400000;
+ const hour=Math.floor(diff/3600000); diff%=3600000;
+ const minute=Math.floor(diff/60000); diff%=60000;
+ const second=Math.floor(diff/1000);
+ document.getElementById('days').textContent=day.toLocaleString();
+ document.getElementById('hours').textContent=hour;
+ document.getElementById('minutes').textContent=minute;
+ document.getElementById('seconds').textContent=second;
+}
+updateCounter();setInterval(updateCounter,1000);
+document.getElementById('surpriseBtn').addEventListener('click',()=>{
+ document.getElementById('secret').classList.add('show');
+ document.getElementById('surpriseBtn').textContent='A thousand hugs for you! 💗';
+ for(let i=0;i<22;i++) setTimeout(makeHeart,i*90);
+ document.getElementById('secret').scrollIntoView({behavior:'smooth',block:'center'});
+});
+function makeHeart(){
+ const h=document.createElement('div');h.className='heart';
+ h.textContent=['♥','♡','💗','💕'][Math.floor(Math.random()*4)];
+ h.style.left=Math.random()*100+'vw';
+ h.style.fontSize=(16+Math.random()*22)+'px';
+ h.style.color=['#e91e63','#ff477e','#c9184a'][Math.floor(Math.random()*3)];
+ h.style.animationDuration=(4+Math.random()*4)+'s';
+ document.body.appendChild(h);setTimeout(()=>h.remove(),8500);
+}
+setInterval(()=>{if(Math.random()>.35)makeHeart()},1300);
+</script>
+
+<div id="photoLightbox" role="dialog" aria-label="Photo viewer" onclick="closePhoto(event)">
+ <button aria-label="Close photo" onclick="closePhoto(event)">×</button>
+ <img id="lightboxImage" src="" alt="Enlarged couple memory">
+</div>
+<script>
+document.querySelectorAll('.photo-card img').forEach(img=>{
+ img.addEventListener('click',()=>{
+  document.getElementById('lightboxImage').src=img.src;
+  document.getElementById('photoLightbox').classList.add('open');
+ });
+});
+function closePhoto(e){
+ if(e.target.id==='photoLightbox'||e.target.tagName==='BUTTON'){
+  document.getElementById('photoLightbox').classList.remove('open');
+  document.getElementById('lightboxImage').src='';
+ }
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closePhoto({target:{id:'photoLightbox'}})});
+</script>
+</body>
+</html>
