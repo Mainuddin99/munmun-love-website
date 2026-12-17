@@ -130,6 +130,24 @@ footer{background:#211a29;color:#edcfda;letter-spacing:.04em}
 @media(max-width:760px){.photo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.photo-card:nth-child(3n+2){margin-top:0}.photo-card:nth-child(even){margin-top:20px}.photo-card img{height:300px}}
 @media(max-width:520px){.hero{min-height:90svh}.photo-grid{grid-template-columns:1fr;max-width:450px}.photo-card:nth-child(even){margin-top:0}.photo-card img{height:auto;max-height:650px;object-fit:contain}.photo-card:hover{transform:none}section{padding:68px 17px}}
 
+
+/* Cupid's arrow — a little animated love scene */
+.cupid-scene{background:radial-gradient(ellipse at 50% 45%,#542a4a,#25182d 75%);color:#fff4f7;text-align:center;padding:78px 18px;position:relative;overflow:hidden}
+.cupid-scene .section-title{color:#ffe2ec}
+.cupid-scene .sub{color:#f1cbd9}
+.cupid-stage{height:230px;max-width:700px;margin:18px auto 12px;position:relative;display:grid;place-items:center;overflow:hidden}
+.cupid-heart{font-size:clamp(5rem,14vw,8rem);color:#ff6b98;filter:drop-shadow(0 0 20px #ff3d7c88);animation:heartThrob 1.35s ease-in-out infinite;position:relative;z-index:1}
+@keyframes heartThrob{0%,100%{transform:scale(1)}14%{transform:scale(1.18)}28%{transform:scale(1)}42%{transform:scale(1.12)}}
+.cupid-arrow{position:absolute;left:-18%;top:48%;font-size:clamp(3rem,8vw,4.5rem);transform:rotate(0deg);opacity:0;z-index:2;filter:drop-shadow(0 4px 9px #ffb5ca88)}
+.cupid-scene.playing .cupid-arrow{animation:arrowFlight 2.3s cubic-bezier(.2,.7,.2,1) both}
+@keyframes arrowFlight{0%{left:-18%;top:48%;opacity:0;transform:rotate(0deg) scale(.7)}12%{opacity:1}68%{left:46%;top:48%;opacity:1;transform:rotate(0deg) scale(1)}78%{left:51%;top:48%;opacity:0;transform:rotate(0deg) scale(.7)}100%{left:51%;top:48%;opacity:0}}
+.cupid-burst{position:absolute;z-index:3;font-size:2rem;opacity:0}
+.cupid-scene.playing .cupid-burst{animation:loveBurst 1.1s ease-out 1.55s both}
+@keyframes loveBurst{0%{opacity:0;transform:scale(.3)}30%{opacity:1;transform:scale(1.5)}100%{opacity:0;transform:scale(2.4) translateY(-18px)}}
+.cupid-caption{font:1.05rem/1.8 Arial,sans-serif;color:#ffe6ee;min-height:58px}
+.cupid-btn{margin-top:15px;background:linear-gradient(120deg,#ffc1d3,#e47a9e);color:#3b1d30;border:0;border-radius:999px;padding:14px 25px;font-weight:700;cursor:pointer;box-shadow:0 10px 30px #10081466}
+@media(prefers-reduced-motion:reduce){.cupid-heart,.cupid-scene.playing .cupid-arrow,.cupid-scene.playing .cupid-burst{animation:none}}
+
 </style>
 </head>
 <body>
@@ -142,6 +160,21 @@ footer{background:#211a29;color:#edcfda;letter-spacing:.04em}
     <button class="primary" onclick="document.querySelector('#letter').scrollIntoView({behavior:'smooth'})">Open your love letter 💌</button>
   </div>
 </header>
+
+
+<section class="cupid-scene" id="cupidLove">
+ <div class="wrap">
+  <h2 class="section-title">The Arrow Found Its Home 💘</h2>
+  <p class="sub">Somehow, among all the hearts in the world, mine found you.</p>
+  <div class="cupid-stage" aria-label="An animated arrow flies into a glowing heart">
+   <div class="cupid-heart" aria-hidden="true">♥</div>
+   <div class="cupid-arrow" aria-hidden="true">➶</div>
+   <div class="cupid-burst" aria-hidden="true">💖✨💕</div>
+  </div>
+  <p class="cupid-caption" id="cupidCaption">One arrow. One heart. And it chose you, Munmun. ❤️</p>
+  <button class="cupid-btn" id="shootArrow" type="button">Shoot my love arrow again 💘</button>
+ </div>
+</section>
 
 <section id="letter">
  <div class="wrap">
@@ -282,6 +315,18 @@ document.querySelectorAll('.star-pick').forEach(star=>{
   star.setAttribute('aria-pressed','true');
  });
 });
+
+
+const cupidScene=document.getElementById('cupidLove');
+const cupidButton=document.getElementById('shootArrow');
+if(cupidScene&&cupidButton){
+ cupidButton.addEventListener('click',()=>{
+  cupidScene.classList.remove('playing');
+  void cupidScene.offsetWidth;
+  cupidScene.classList.add('playing');
+  document.getElementById('cupidCaption').textContent='Straight from my heart to yours, Munmun. I am yours in every little way. 💗';
+ });
+}
 
 const sweetWords=["You are my favourite person. ❤️","Every day is sweeter with you. 🌷","My heart keeps choosing you. 💗"];
 let wordIndex=0;
