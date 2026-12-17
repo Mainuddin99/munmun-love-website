@@ -58,6 +58,21 @@ footer{text-align:center;padding:40px 20px;color:#9a536b;font: .9rem Arial,sans-
 #photoLightbox button{position:absolute;top:18px;right:20px;border:0;background:#fff;color:#9e1745;border-radius:50%;width:44px;height:44px;font-size:1.5rem;cursor:pointer}
 @media(max-width:620px){.photo-grid{grid-template-columns:1fr;max-width:440px}.photo-card img{height:auto;max-height:620px;object-fit:contain}.photo-card img:hover{transform:none}}
 
+
+/* Extra romantic motion and reveal effects */
+.reveal{opacity:0;transform:translateY(35px);transition:opacity .8s ease,transform .8s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.promise-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-width:900px;margin:34px auto 0}
+.promise-card{background:#fff;border:1px solid #ffd1df;border-radius:20px;padding:25px 18px;text-align:center;box-shadow:0 12px 30px #a51e4910;transition:transform .3s,box-shadow .3s}
+.promise-card:hover{transform:translateY(-7px);box-shadow:0 18px 38px #a51e4920}
+.promise-card .emoji{font-size:2rem;display:block;margin-bottom:12px;animation:softBeat 2s ease-in-out infinite}
+.promise-card h3{color:#c9184a;font-size:1.2rem;margin:0 0 10px}
+.promise-card p{font: .98rem/1.7 Arial,sans-serif;color:#875064;margin:0}
+.type-line{display:inline-block;min-height:1.6em;color:#c9184a;font-style:italic}
+@keyframes softBeat{50%{transform:scale(1.13)}}
+@media(max-width:650px){.promise-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+
 </style>
 </head>
 <body>
@@ -66,7 +81,7 @@ footer{text-align:center;padding:40px 20px;color:#9a536b;font: .9rem Arial,sans-
   <div>
     <div class="eyebrow">A little corner of my heart</div>
     <h1>For Afrin Jahan Munmun<span>with all my love</span></h1>
-    <p class="lead">Some people make ordinary days feel magical. You are that beautiful feeling in my life. This little website is just for you. <span class="spark">♥</span></p>
+    <p class="lead">Some people make ordinary days feel magical. You are that beautiful feeling in my life. This little website is just for you. <span class="spark">♥</span><br><span class="type-line" id="typedLine"></span></p>
     <button class="primary" onclick="document.querySelector('#letter').scrollIntoView({behavior:'smooth'})">Open your love letter 💌</button>
   </div>
 </header>
@@ -79,12 +94,27 @@ footer{text-align:center;padding:40px 20px;color:#9a536b;font: .9rem Arial,sans-
    <p>My dearest Munmun,</p>
    <p>I may not always find the perfect words, but I hope you always know how special you are to me. Your smile can turn a difficult day into a beautiful one, and even the smallest moments become precious when they are connected to you.</p>
    <p>Thank you for being part of my story. I want to keep making memories with you, sharing laughter, supporting each other, and choosing each other through all the little chapters still waiting for us.</p>
+   <p>I cannot promise that every day will be perfect, but I can promise to keep trying, to listen with care, to celebrate your happiness, and to stand beside you when days feel difficult. I want our love to feel like a safe place where both of us can be ourselves.</p>
+   <p>When you look at the sky, find a little reason to smile and remember that somewhere, Main Uddin is thinking of you and wishing you the very best.</p>
    <p>Whenever you need a reminder, come back to this page: you are loved, appreciated, and truly special to me.</p>
    <div class="signature">Forever sending you love,<br>Main Uddin ❤️</div>
   </article>
  </div>
 </section>
 
+
+
+<section id="promises">
+ <div class="wrap">
+  <h2 class="section-title">Little promises, from me to you 💞</h2>
+  <p class="sub">Not just beautiful words — small things I want to keep choosing, every day.</p>
+  <div class="promise-grid">
+   <article class="promise-card reveal"><span class="emoji">🌷</span><h3>I'll listen</h3><p>Your thoughts, dreams, and feelings will always matter to me.</p></article>
+   <article class="promise-card reveal"><span class="emoji">🤝</span><h3>I'll stand by you</h3><p>In happy moments and difficult ones, I'll keep cheering for you.</p></article>
+   <article class="promise-card reveal"><span class="emoji">💗</span><h3>I'll keep choosing us</h3><p>I'll keep making time for laughter, memories, and little surprises.</p></article>
+  </div>
+ </div>
+</section>
 
 <section id="memories">
  <div class="wrap">
@@ -98,6 +128,10 @@ footer{text-align:center;padding:40px 20px;color:#9a536b;font: .9rem Arial,sans-
    <figure class="photo-card">
     <img src="couple-photo-2.webp" alt="A sweet close-up memory of Main Uddin and Afrin Jahan Munmun">
     <figcaption>One smile, a thousand memories. 🌷</figcaption>
+   </figure>
+   <figure class="photo-card">
+    <img src="c5915091-8085-4db8-a04d-cddde8a583a4.jpg" alt="Another beautiful memory of Main Uddin and Afrin Jahan Munmun">
+    <figcaption>Another page in our forever story. 💕</figcaption>
    </figure>
   </div>
   <p class="sub" style="margin-top:22px">Tap any photo to see it larger.</p>
@@ -133,6 +167,17 @@ footer{text-align:center;padding:40px 20px;color:#9a536b;font: .9rem Arial,sans-
 </section>
 <footer>Made with <span class="spark">♥</span> by Main Uddin, especially for Munmun.</footer>
 <script>
+
+const sweetWords=["You are my favourite person. ❤️","Every day is sweeter with you. 🌷","My heart keeps choosing you. 💗"];
+let wordIndex=0;
+const typed=document.getElementById('typedLine');
+function showSweetWord(){if(!typed)return;typed.textContent=sweetWords[wordIndex];wordIndex=(wordIndex+1)%sweetWords.length;}
+showSweetWord();setInterval(showSweetWord,2800);
+const revealObserver=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');revealObserver.unobserve(entry.target);}});
+},{threshold:.14});
+document.querySelectorAll('.promise-card').forEach(card=>revealObserver.observe(card));
+
 const start = new Date('2026-05-09T00:00:00');
 function updateCounter(){
  const now=new Date();
