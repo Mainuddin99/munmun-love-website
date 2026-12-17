@@ -192,6 +192,16 @@ footer{background:#211a29;color:#edcfda;letter-spacing:.04em}
 .lock-error{min-height:25px;margin-top:12px!important;color:#ffd4df!important;font-weight:600}
 @media(prefers-reduced-motion:reduce){.love-lock:before,.love-lock:after,.lock-icon{animation:none}}
 
+
+/* Flower shower and proposal reactions */
+.flower-petal{position:fixed;top:-45px;z-index:2500;pointer-events:none;font-size:clamp(20px,4vw,34px);animation:flowerFall var(--fall,5s) linear forwards;filter:drop-shadow(0 3px 5px #0002)}
+@keyframes flowerFall{0%{transform:translate3d(0,-5vh,0) rotate(0deg);opacity:0}10%{opacity:1}100%{transform:translate3d(var(--drift,40px),110vh,0) rotate(600deg);opacity:.15}}
+.reaction-float{position:fixed;z-index:1500;bottom:-50px;pointer-events:none;font-size:clamp(25px,5vw,42px);animation:reactionRise var(--rise,3.2s) ease-out forwards;filter:drop-shadow(0 4px 8px #0003)}
+@keyframes reactionRise{0%{transform:translateY(0) scale(.5) rotate(-15deg);opacity:0}15%{opacity:1}100%{transform:translateY(-110vh) scale(1.35) rotate(20deg);opacity:0}}
+.proposal-response.reaction-angry{color:#ffc0c0!important;text-shadow:0 0 15px #ff3939}
+.proposal-response.reaction-love{color:#ffd5e5!important;text-shadow:0 0 15px #ff5b9c}
+.cupid-btn{background:linear-gradient(120deg,#f7d6dc,#d9a0b2,#b77b98);color:#321c2b;letter-spacing:.01em}
+
 </style>
 </head>
 <body>
@@ -247,7 +257,7 @@ footer{background:#211a29;color:#edcfda;letter-spacing:.04em}
    <div class="cupid-burst" aria-hidden="true">💖✨💕</div>
   </div>
   <p class="cupid-caption" id="cupidCaption">One arrow. One heart. And it chose you, Munmun. ❤️</p>
-  <button class="cupid-btn" id="shootArrow" type="button">Shoot my love arrow again 💘</button>
+  <button class="cupid-btn" id="shootArrow" type="button">Send My Heart Straight to Yours ✨</button>
  </div>
 </section>
 
@@ -383,6 +393,32 @@ footer{background:#211a29;color:#edcfda;letter-spacing:.04em}
 
 
 
+
+function showReactions(items,count){
+ for(let i=0;i<count;i++){
+  setTimeout(()=>{
+   const el=document.createElement('span');el.className='reaction-float';
+   el.textContent=items[Math.floor(Math.random()*items.length)];
+   el.style.left=(5+Math.random()*90)+'vw';
+   el.style.setProperty('--rise',(2.5+Math.random()*2)+'s');
+   document.body.appendChild(el);setTimeout(()=>el.remove(),5000);
+  },i*55);
+ }
+}
+function flowerShower(){
+ const flowers=['🌸','🌷','🌹','💮','🌺','🌼','🪷'];
+ for(let i=0;i<52;i++){
+  setTimeout(()=>{
+   const petal=document.createElement('span');petal.className='flower-petal';
+   petal.textContent=flowers[Math.floor(Math.random()*flowers.length)];
+   petal.style.left=Math.random()*100+'vw';
+   petal.style.setProperty('--fall',(4+Math.random()*4)+'s');
+   petal.style.setProperty('--drift',((Math.random()-.5)*180)+'px');
+   document.body.appendChild(petal);setTimeout(()=>petal.remove(),8500);
+  },i*65);
+ }
+}
+
 const loveLock=document.getElementById('loveLock');
 const lovePin=document.getElementById('lovePin');
 const lockError=document.getElementById('lockError');
@@ -398,8 +434,9 @@ document.getElementById('lockForm').addEventListener('submit',event=>{
   lockError.textContent='Unlocked! Welcome to our little world. 💖';
   loveLock.classList.add('unlocked');
   document.body.style.overflow='hidden';
+  flowerShower();
  }else{
-  lockError.textContent='That PIN is not quite right. Try again, Munmun. 💕';
+  lockError.textContent='Wrong password! Please enter the correct 4-digit PIN. 🔒';
   lovePin.value='';
   lockDots.forEach(dot=>dot.classList.remove('filled'));
   lovePin.focus();
@@ -415,12 +452,16 @@ function closeProposal(){
 }
 document.body.style.overflow='hidden';
 document.getElementById('proposalYes').addEventListener('click',()=>{
- proposalResponse.textContent='You just made my heart the happiest. I love you, Munmun! 💖';
+ proposalResponse.textContent='You just made my heart the happiest. I love you, Munmun! 💖🥰';
+ proposalResponse.classList.remove('reaction-angry');proposalResponse.classList.add('reaction-love');
+ showReactions(['💖','💕','🥰','💗','😍'],30);
  proposalContinue.classList.add('show');
  for(let i=0;i<28;i++)setTimeout(makeHeart,i*65);
 });
 document.getElementById('proposalNo').addEventListener('click',()=>{
- proposalResponse.textContent='I will always respect your answer. Thank you for hearing my heart. ❤️';
+ proposalResponse.textContent='Oh nooo! My heart is a little upset… 😠💢 But I will always respect your answer. ❤️';
+ proposalResponse.classList.remove('reaction-love');proposalResponse.classList.add('reaction-angry');
+ showReactions(['😠','💢','😤','💔'],18);
  proposalContinue.classList.add('show');
 });
 proposalContinue.addEventListener('click',closeProposal);
