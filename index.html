@@ -148,9 +148,49 @@ footer{background:#211a29;color:#edcfda;letter-spacing:.04em}
 .cupid-btn{margin-top:15px;background:linear-gradient(120deg,#ffc1d3,#e47a9e);color:#3b1d30;border:0;border-radius:999px;padding:14px 25px;font-weight:700;cursor:pointer;box-shadow:0 10px 30px #10081466}
 @media(prefers-reduced-motion:reduce){.cupid-heart,.cupid-scene.playing .cupid-arrow,.cupid-scene.playing .cupid-burst{animation:none}}
 
+
+/* First-screen proposal */
+.proposal-screen{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:22px;background:radial-gradient(circle at 50% 35%,#6c3556 0%,#321d39 55%,#171321 100%);color:#fff;text-align:center;overflow:hidden;transition:opacity .75s ease,visibility .75s ease}
+.proposal-screen.dismissed{opacity:0;visibility:hidden;pointer-events:none}
+.proposal-screen:before,.proposal-screen:after{content:"♥  ♡  ♥";position:absolute;color:#ff9fbe;opacity:.13;font-size:clamp(3rem,9vw,7rem);letter-spacing:.2em;pointer-events:none;animation:proposalFloat 8s ease-in-out infinite}
+.proposal-screen:before{top:10%;left:-3%;transform:rotate(-20deg)}
+.proposal-screen:after{bottom:9%;right:-3%;transform:rotate(18deg);animation-delay:2s}
+@keyframes proposalFloat{50%{translate:0 -24px;opacity:.28}}
+.proposal-card{width:min(100%,650px);padding:clamp(28px,6vw,55px) 22px;border:1px solid #f4c5d655;border-radius:30px;background:#ffffff0d;backdrop-filter:blur(8px);box-shadow:0 25px 90px #09061166;position:relative;z-index:1}
+.proposal-kicker{font:600 .72rem Arial,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#f4c4d7}
+.proposal-ring{font-size:clamp(3rem,8vw,5rem);margin:14px 0;display:block;filter:drop-shadow(0 0 18px #ff6c9c88);animation:ringGlow 2s ease-in-out infinite}
+@keyframes ringGlow{50%{transform:scale(1.1) rotate(-8deg);filter:drop-shadow(0 0 28px #ff6c9c)}}
+.proposal-card h2{font:500 clamp(2.1rem,7vw,4.3rem)/1.12 Georgia,serif;color:#fff0f5;margin:10px 0 14px}
+.proposal-card p{font:1rem/1.7 Arial,sans-serif;color:#f4dce6;margin:0 auto 25px;max-width:470px}
+.proposal-actions{display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap}
+.proposal-actions button{min-width:130px;border:0;border-radius:999px;padding:14px 26px;font:700 1rem Arial,sans-serif;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.proposal-yes{background:linear-gradient(120deg,#ffc4d7,#e978a0);color:#421b32;box-shadow:0 10px 28px #ff6c9c44}
+.proposal-no{background:#ffffff17;color:#fff;border:1px solid #ffffff55!important}
+.proposal-actions button:hover{transform:translateY(-3px)}
+.proposal-response{min-height:28px;margin-top:22px!important;color:#ffe1eb!important;font-weight:600}
+.proposal-continue{display:none;margin-top:15px;border:0;background:transparent;color:#ffe0eb;text-decoration:underline;cursor:pointer;font: .9rem Arial,sans-serif}
+.proposal-continue.show{display:inline-block}
+@media(prefers-reduced-motion:reduce){.proposal-screen:before,.proposal-screen:after,.proposal-ring{animation:none}}
+
 </style>
 </head>
 <body>
+
+<div class="proposal-screen" id="proposalScreen">
+ <div class="proposal-card">
+  <div class="proposal-kicker">A question from Main Uddin's heart</div>
+  <span class="proposal-ring" aria-hidden="true">💍</span>
+  <h2>Munmun,<br>Will You Marry Me?</h2>
+  <p>Out of all the stories in this world, my favourite one is the story I dream of writing with you. ❤️</p>
+  <div class="proposal-actions">
+   <button class="proposal-yes" id="proposalYes" type="button">Yes! 💖</button>
+   <button class="proposal-no" id="proposalNo" type="button">No</button>
+  </div>
+  <p class="proposal-response" id="proposalResponse" aria-live="polite"></p>
+  <button class="proposal-continue" id="proposalContinue" type="button">Continue to our love story →</button>
+ </div>
+</div>
+
 <header class="hero">
   <div class="glow"></div>
   <div>
@@ -305,6 +345,26 @@ footer{background:#211a29;color:#edcfda;letter-spacing:.04em}
 <footer>Made with <span class="spark">♥</span> by Main Uddin, especially for Munmun.</footer>
 <script>
 
+
+
+const proposalScreen=document.getElementById('proposalScreen');
+const proposalResponse=document.getElementById('proposalResponse');
+const proposalContinue=document.getElementById('proposalContinue');
+function closeProposal(){
+ proposalScreen.classList.add('dismissed');
+ document.body.style.overflow='';
+}
+document.body.style.overflow='hidden';
+document.getElementById('proposalYes').addEventListener('click',()=>{
+ proposalResponse.textContent='You just made my heart the happiest. I love you, Munmun! 💖';
+ proposalContinue.classList.add('show');
+ for(let i=0;i<28;i++)setTimeout(makeHeart,i*65);
+});
+document.getElementById('proposalNo').addEventListener('click',()=>{
+ proposalResponse.textContent='I will always respect your answer. Thank you for hearing my heart. ❤️';
+ proposalContinue.classList.add('show');
+});
+proposalContinue.addEventListener('click',closeProposal);
 
 document.querySelectorAll('.star-pick').forEach(star=>{
  star.addEventListener('click',()=>{
