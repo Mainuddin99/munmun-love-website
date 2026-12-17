@@ -87,6 +87,49 @@ footer{text-align:center;padding:40px 20px;color:#9a536b;font: .9rem Arial,sans-
 .universe-hint{text-align:center;font: .86rem Arial,sans-serif;color:#e9bdd2}
 @media(max-width:520px){.star-field{grid-template-columns:repeat(3,minmax(0,1fr))}.star-pick{min-height:72px}}
 
+
+/* A new signature look — midnight plum, champagne and rose */
+:root{--pink:#e8a7b8;--deep:#71334e;--cream:#fbf5ef;--ink:#382630}
+body{background:#fbf5ef;color:#382630}
+.hero{min-height:100svh;background:radial-gradient(ellipse at 50% 15%,#74445d 0%,#392338 48%,#171521 100%);color:#fff;overflow:hidden}
+.hero:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.22;background-image:radial-gradient(#f9d8e4 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(transparent,#000 25%,#000 75%,transparent)}
+.hero>div:last-child{position:relative;z-index:1}
+.glow{background:radial-gradient(circle,#e9a9c533,transparent 68%);width:min(88vw,760px)}
+.eyebrow{color:#f4cbd8;letter-spacing:.34em}
+h1{color:#fff4f6;font-size:clamp(3rem,10vw,7rem);letter-spacing:-.045em;text-shadow:0 12px 45px #0007}
+h1 span{color:#f0b8cb;font-style:italic;font-weight:400;letter-spacing:.02em}
+.lead{color:#f2dce5}
+.type-line{color:#ffd1df}
+.primary{background:linear-gradient(120deg,#f1c6cf,#d987a2);color:#38202e;border:1px solid #f8dbe3;box-shadow:0 12px 35px #100b1855;font-weight:700}
+section{padding:clamp(68px,9vw,110px) 22px}
+section:nth-of-type(odd){background:#f2e7e3}
+section:nth-of-type(even){background:#fbf5ef}
+.wrap{max-width:1050px}
+.section-title{color:#71334e;letter-spacing:-.035em}
+.sub{color:#826874}
+.letter{background:#fffaf6;border:1px solid #ead8d1;border-radius:10px 34px 10px 34px;max-width:810px;box-shadow:0 25px 70px #51303a13;padding:clamp(28px,7vw,68px)}
+.letter:before{content:"❦";color:#d69aaa}
+.letter p{color:#503b45;line-height:2}
+.signature{color:#8b3c5b}
+.promise-card{background:#fffaf6;border:1px solid #ead8d1;border-radius:10px 26px 10px 26px;box-shadow:0 18px 44px #51303a10}
+.promise-card h3{color:#71334e}.promise-card p{color:#826874}
+.photo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;max-width:1040px;align-items:start}
+.photo-card{background:#fffaf6;border:1px solid #e8d6d0;border-radius:5px;padding:9px;box-shadow:0 18px 45px #4a283512;transition:transform .35s,box-shadow .35s}
+.photo-card:nth-child(3n+2){margin-top:28px}
+.photo-card:hover{transform:translateY(-6px);box-shadow:0 24px 55px #4a283522}
+.photo-card img{height:330px;border-radius:2px;object-fit:cover}
+.photo-card figcaption{color:#75445a;font-size:1rem}
+.unit{background:#fffaf6;border:1px solid #ead8d1;border-radius:10px 22px 10px 22px}
+.unit strong{color:#8b3c5b}.unit span{color:#92727e}
+.universe{border:1px solid #806075;border-radius:12px 34px 12px 34px;box-shadow:0 30px 80px #25152d44}
+.surprise{background:linear-gradient(135deg,#ead7d8,#f8eee6)!important;border-top:1px solid #e4cdd1;border-bottom:1px solid #e4cdd1}
+.hidden-message{background:#fffaf6;border:1px solid #ead8d1;border-radius:10px 30px 10px 30px}
+footer{background:#211a29;color:#edcfda;letter-spacing:.04em}
+#photoLightbox{background:#160f1bee}
+#photoLightbox button{background:#f8e9e8;color:#71334e}
+@media(max-width:760px){.photo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.photo-card:nth-child(3n+2){margin-top:0}.photo-card:nth-child(even){margin-top:20px}.photo-card img{height:300px}}
+@media(max-width:520px){.hero{min-height:90svh}.photo-grid{grid-template-columns:1fr;max-width:450px}.photo-card:nth-child(even){margin-top:0}.photo-card img{height:auto;max-height:650px;object-fit:contain}.photo-card:hover{transform:none}section{padding:68px 17px}}
+
 </style>
 </head>
 <body>
@@ -152,7 +195,7 @@ footer{text-align:center;padding:40px 20px;color:#9a536b;font: .9rem Arial,sans-
 <section id="memories">
  <div class="wrap">
   <h2 class="section-title">Our Beautiful Memories 📸</h2>
-  <p class="sub">Five moments, one beautiful story. Every picture holds a little piece of us. ❤️</p>
+  <p class="sub">Ten little moments, one beautiful story. Every picture holds a little piece of us. ❤️</p>
   <div class="photo-grid">
    <figure class="photo-card">
     <img src="couple-photo-1.jpg" alt="Main Uddin and Afrin Jahan Munmun together">
@@ -173,6 +216,26 @@ footer{text-align:center;padding:40px 20px;color:#9a536b;font: .9rem Arial,sans-
    <figure class="photo-card">
     <img src="f3d3487e-bce0-461e-9510-34f9fb1ed948.jpg" alt="Another special memory of Main Uddin and Afrin Jahan Munmun">
     <figcaption>Every memory with you is precious. 💞</figcaption>
+   </figure>
+   <figure class="photo-card new-memory">
+    <img src="2ab09516-e822-4ea4-85ec-3be25a0eb43e.jpg" alt="A special shared memory of Main Uddin and Afrin Jahan Munmun">
+    <figcaption>A little moment, a lifetime of warmth. ✨</figcaption>
+   </figure>
+   <figure class="photo-card new-memory">
+    <img src="793285f7-6f17-42fc-ba92-cbdc306b81d9.jpg" alt="A special shared memory of Main Uddin and Afrin Jahan Munmun">
+    <figcaption>If memories were stars, this one would shine brightest. 🌙</figcaption>
+   </figure>
+   <figure class="photo-card new-memory">
+    <img src="b4737a3e-23ab-44b8-ae6e-327cc3f13d31.jpg" alt="A special shared memory of Main Uddin and Afrin Jahan Munmun">
+    <figcaption>My favourite chapters have you in them. 💗</figcaption>
+   </figure>
+   <figure class="photo-card new-memory">
+    <img src="cd4a7a96-6998-4b6d-9cdb-7f21eed919c2.jpg" alt="A special shared memory of Main Uddin and Afrin Jahan Munmun">
+    <figcaption>A soft little memory I never want to lose. 🌷</figcaption>
+   </figure>
+   <figure class="photo-card new-memory">
+    <img src="e43eb267-5e52-4b66-a884-82b80c7eab38.jpg" alt="A special shared memory of Main Uddin and Afrin Jahan Munmun">
+    <figcaption>Still choosing this smile, every single day. ❤️</figcaption>
    </figure>
   </div>
   <p class="sub" style="margin-top:22px">Tap any photo to see it larger.</p>
