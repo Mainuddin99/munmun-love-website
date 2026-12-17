@@ -172,9 +172,44 @@ footer{background:#211a29;color:#edcfda;letter-spacing:.04em}
 .proposal-continue.show{display:inline-block}
 @media(prefers-reduced-motion:reduce){.proposal-screen:before,.proposal-screen:after,.proposal-ring{animation:none}}
 
+
+/* Private little love-lock screen */
+.love-lock{position:fixed;inset:0;z-index:2000;display:grid;place-items:center;padding:22px;background:radial-gradient(circle at 50% 28%,#75415f 0%,#38223d 55%,#191522 100%);color:#fff;text-align:center;transition:opacity .65s ease,visibility .65s ease;overflow:auto}
+.love-lock.unlocked{opacity:0;visibility:hidden;pointer-events:none}
+.love-lock:before,.love-lock:after{content:"♡  ♥  ♡";position:absolute;color:#ffc1d5;opacity:.16;font-size:clamp(3rem,10vw,7rem);letter-spacing:.15em;pointer-events:none;animation:lockFloat 7s ease-in-out infinite}
+.love-lock:before{top:8%;left:-3%;transform:rotate(-18deg)}.love-lock:after{bottom:7%;right:-3%;transform:rotate(18deg);animation-delay:2s}
+@keyframes lockFloat{50%{translate:0 -20px;opacity:.3}}
+.lock-card{position:relative;z-index:1;width:min(100%,430px);padding:38px 25px;border:1px solid #f6c8d955;border-radius:30px;background:#ffffff10;backdrop-filter:blur(10px);box-shadow:0 25px 90px #09061166}
+.lock-icon{font-size:4.2rem;display:block;filter:drop-shadow(0 0 18px #ff8eb8);animation:lockPulse 2s ease-in-out infinite}
+@keyframes lockPulse{50%{transform:scale(1.08)}}
+.lock-card h2{font:clamp(1.9rem,6vw,2.6rem) Georgia,serif;color:#fff0f5;margin:14px 0 8px}
+.lock-card p{font: .95rem/1.6 Arial,sans-serif;color:#f4dce6}
+.lock-dots{display:flex;justify-content:center;gap:13px;margin:22px 0}
+.lock-dot{width:13px;height:13px;border:1px solid #ffd7e5;border-radius:50%;background:transparent}
+.lock-dot.filled{background:#ffc3d8;box-shadow:0 0 12px #ff9cbe}
+.lock-input{width:190px;text-align:center;letter-spacing:.65em;padding:13px 15px 13px 25px;border-radius:14px;border:1px solid #f6c8d9;background:#fff8fb;color:#71334e;font-size:1.3rem;font-weight:700;outline:none}
+.lock-submit{display:block;margin:17px auto 0;border:0;border-radius:999px;padding:13px 28px;background:linear-gradient(120deg,#ffc4d7,#e978a0);color:#421b32;font-weight:700;font-size:1rem;cursor:pointer;box-shadow:0 10px 28px #ff6c9c44}
+.lock-error{min-height:25px;margin-top:12px!important;color:#ffd4df!important;font-weight:600}
+@media(prefers-reduced-motion:reduce){.love-lock:before,.love-lock:after,.lock-icon{animation:none}}
+
 </style>
 </head>
 <body>
+
+<div class="love-lock" id="loveLock">
+ <div class="lock-card">
+  <span class="lock-icon" aria-hidden="true">🔐</span>
+  <h2>A Little Secret for Munmun</h2>
+  <p>This little world is just for you. Enter our secret 4-digit PIN to unlock my heart. 💗</p>
+  <form id="lockForm">
+   <div class="lock-dots" aria-hidden="true"><span class="lock-dot"></span><span class="lock-dot"></span><span class="lock-dot"></span><span class="lock-dot"></span></div>
+   <input class="lock-input" id="lovePin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" minlength="4" placeholder="••••" autocomplete="off" aria-label="Enter four digit PIN" required>
+   <button class="lock-submit" type="submit">Unlock My Heart ❤️</button>
+   <p class="lock-error" id="lockError" aria-live="polite"></p>
+  </form>
+ </div>
+</div>
+
 
 <div class="proposal-screen" id="proposalScreen">
  <div class="proposal-card">
@@ -346,6 +381,30 @@ footer{background:#211a29;color:#edcfda;letter-spacing:.04em}
 <script>
 
 
+
+
+const loveLock=document.getElementById('loveLock');
+const lovePin=document.getElementById('lovePin');
+const lockError=document.getElementById('lockError');
+const lockDots=document.querySelectorAll('.lock-dot');
+lovePin.addEventListener('input',()=>{
+ lovePin.value=lovePin.value.replace(/[^0-9]/g,'').slice(0,4);
+ lockDots.forEach((dot,index)=>dot.classList.toggle('filled',index<lovePin.value.length));
+ lockError.textContent='';
+});
+document.getElementById('lockForm').addEventListener('submit',event=>{
+ event.preventDefault();
+ if(lovePin.value==='1234'){
+  lockError.textContent='Unlocked! Welcome to our little world. 💖';
+  loveLock.classList.add('unlocked');
+  document.body.style.overflow='hidden';
+ }else{
+  lockError.textContent='That PIN is not quite right. Try again, Munmun. 💕';
+  lovePin.value='';
+  lockDots.forEach(dot=>dot.classList.remove('filled'));
+  lovePin.focus();
+ }
+});
 
 const proposalScreen=document.getElementById('proposalScreen');
 const proposalResponse=document.getElementById('proposalResponse');
