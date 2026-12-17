@@ -255,6 +255,20 @@ footer{background:#211a29;color:#edcfda;letter-spacing:.04em}
 @media(max-width:650px){.open-when-grid{grid-template-columns:1fr 1fr}.open-when-card{padding:18px 12px}}
 @media(max-width:420px){.open-when-grid{grid-template-columns:1fr}}
 
+
+/* Three new little love experiences */
+.extra-love-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:850px;margin:28px auto}
+.extra-love-card{background:#fffaf6;border:1px solid #ead8d1;border-radius:18px;padding:28px;text-align:center;box-shadow:0 16px 38px #51303a12}
+.extra-love-card h3{color:#71334e;font-size:1.45rem;margin:8px 0 12px}
+.extra-love-card p{font:1rem/1.75 Arial,sans-serif;color:#826874;min-height:58px}
+.extra-love-card button{border:0;border-radius:999px;padding:13px 22px;background:linear-gradient(120deg,#f1c6cf,#d987a2);color:#38202e;font-weight:700;cursor:pointer}
+.reason-count{font: .8rem Arial,sans-serif;color:#a07887}
+.rose-garden{display:flex;justify-content:center;align-items:end;gap:12px;min-height:125px;margin:12px auto}
+.garden-rose{border:0;background:transparent;font-size:2.7rem;cursor:pointer;filter:grayscale(.7);transition:transform .3s,filter .3s}
+.garden-rose.bloomed{filter:none;transform:translateY(-9px) scale(1.22)}
+.miss-result{font-size:1.1rem!important;color:#8b3c5b!important;font-style:italic}
+@media(max-width:620px){.extra-love-grid{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
@@ -497,6 +511,40 @@ footer{background:#211a29;color:#edcfda;letter-spacing:.04em}
   <div class="final-message" id="finalMessage">Munmun, I don't need a perfect world. I just need you in mine. Every love story is special, but ours is my favourite. Forever yours, Main Uddin. ❤️</div>
  </div>
 </section>
+
+<section class="premium-section" id="threeLittleThings">
+ <div class="wrap">
+  <h2 class="section-title">Three Little Things, Just for You 💗</h2>
+  <p class="sub">Whenever you need a smile, Munmun, these little surprises are waiting.</p>
+  <div class="extra-love-grid">
+   <article class="extra-love-card">
+    <div style="font-size:2.5rem">💌</div><h3>100 Reasons I Love You</h3>
+    <p id="reasonText" aria-live="polite">There are a hundred little reasons… tap to discover one. ❤️</p>
+    <div class="reason-count" id="reasonCount">Ready for reason 1 of 100</div>
+    <button type="button" id="reasonButton">Reveal a reason ✨</button>
+   </article>
+   <article class="extra-love-card">
+    <div style="font-size:2.5rem">🌹</div><h3>Our Little Rose Garden</h3>
+    <p>Tap each rose and watch our garden bloom, one little love at a time.</p>
+    <div class="rose-garden" id="roseGarden" aria-label="Tap roses to make them bloom">
+     <button class="garden-rose" type="button" aria-label="Bloom rose">🌹</button>
+     <button class="garden-rose" type="button" aria-label="Bloom rose">🌹</button>
+     <button class="garden-rose" type="button" aria-label="Bloom rose">🌹</button>
+     <button class="garden-rose" type="button" aria-label="Bloom rose">🌹</button>
+     <button class="garden-rose" type="button" aria-label="Bloom rose">🌹</button>
+    </div>
+    <p id="gardenMessage" aria-live="polite">A little garden, growing with love. 🌷</p>
+   </article>
+   <article class="extra-love-card" style="grid-column:1/-1">
+    <div style="font-size:2.5rem">🥺❤️</div><h3>I'm Missing You</h3>
+    <p>Whenever you miss me—or just want to feel close—press this little button.</p>
+    <button type="button" id="missYouButton">Send a little hug 💞</button>
+    <p class="miss-result" id="missYouMessage" aria-live="polite">A warm hug is waiting for you, Munmun.</p>
+   </article>
+  </div>
+ </div>
+</section>
+
 <footer>Made with <span class="spark">♥</span> by Main Uddin, especially for Munmun.</footer>
 <script>
 
@@ -641,6 +689,41 @@ document.getElementById('finalSurpriseButton')?.addEventListener('click',()=>{
  },i*120);
  showReactions(['💖','✨','💕','🌹','🥰'],36);
  document.getElementById('finalSurpriseButton').textContent='Forever yours, Munmun ❤️';
+});
+
+
+/* 100 reasons, a blooming rose garden, and a little miss-you hug */
+const reasonsToLove=[
+"Your smile can make an ordinary day feel magical. 💗","You make me want to become a better person. 🌷","Your happiness matters so much to me. ❤️","You have a way of making little moments special. ✨","I love the kindness in your heart. 🫶","You are wonderfully and completely yourself. 🌸","Talking with you is one of my favourite things. 💌","Your dreams inspire me to cheer louder for you. 🌙","You make distance feel a little smaller. 💞","Even a simple hello from you can make me smile. 😊",
+"I love the way you see the world. 🌍","You deserve every beautiful thing life can bring. 🌹","Your laugh is a sound I want to remember. 💕","You make memories feel precious. 📸","You remind me that love lives in little gestures. 💗","I admire your strength, even on hard days. 🦋","You make the future feel full of possibilities. ✨","Your presence brings warmth to my heart. ☀️","I love learning new things about you. 💌","You are my favourite person to make plans with. 🥰",
+"You make me grateful for today. 🌷","Your voice is a comfort to me. 🎶","I love how special the smallest moments become with you. 💞","You have a beautiful way of caring. ❤️","You make me believe in gentle love. 🕊️","Your hopes and goals matter to me. 🌟","I love sharing silly jokes with you. 😄","You are precious without needing to prove anything. 🌸","You make my heart feel at home. 🏡","I love the story we are writing together. 📖",
+"You bring colour to my quiet days. 🎨","I admire your courage. 🦋","You make me look forward to tomorrow. 🌅","I love your little surprises. 🎁","You deserve patience, respect, and tenderness. 🤍","You make even silence feel comfortable. 🌙","I love being someone who cheers you on. 📣","Your dreams are worth chasing. ✨","You make me smile without even trying. 😊","I am thankful our paths crossed. 💗",
+"You are more than enough just as you are. 🌷","I love every new memory we make. 📸","Your thoughts are always worth hearing. 💌","You make ordinary conversations unforgettable. 💕","I admire the person you are becoming. 🌱","You bring sweetness into my life. 🍯","I love celebrating your little wins. 🏆","You make me want to be more thoughtful. ❤️","Your happiness gives me happiness too. 🌸","You are a beautiful part of my world. 🌎",
+"I love how we can keep learning together. 📚","You make hope feel easy. 🌈","I want to hear about your best and hardest days. 🫂","You have a smile I could never get tired of. 💗","I love your unique little ways. 🌹","You make every good moment even better. ✨","I respect your individuality and your dreams. 🦋","You are someone I feel lucky to know. 🍀","I love sending you reasons to smile. 😊","Our story is one I treasure. 📖",
+"You make my heart softer. 💞","I love how you brighten a room. ☀️","You deserve to feel safe and appreciated. 🤍","Your excitement is contagious. 🎉","I love hearing what makes you happy. 💌","You remind me to notice life's little joys. 🌼","You are worth showing up for. ❤️","I love the memories waiting for us. 🌍","You make affection feel natural. 🥰","I am proud of you, always cheering you on. 🌟",
+"You make the distance worth crossing. 🧭","I love your thoughtful side. 🌷","You are a lovely mix of strength and softness. 🦋","I want to keep discovering the world with you. 🌎","You make my days feel less ordinary. 💗","Your dreams deserve a thousand cheers. 📣","I love the comfort of knowing you are there. 🫶","You inspire little acts of kindness in me. 🌸","You are a gift in my everyday life. 🎁","I love choosing you in the small moments. ❤️",
+"You make every season feel brighter. 🍃","I love the way you care about things. 💞","You deserve all the gentle words in the world. 🤍","I want to keep making you laugh. 😄","You are a favourite chapter in my life. 📚","I love that there is always more to learn about you. ✨","You make my heart feel hopeful. 🌅","I am grateful for your trust. 🫂","You make little things worth celebrating. 🎀","I love the person I get to be beside you. 💗",
+"Your smile is still one of my favourite sights. 🌹","I will keep making room for your dreams. 🌟","You make love feel like a daily choice. ❤️","I treasure the memories and the moments yet to come. 📸","You are special in ways words cannot fully explain. 💌","I love that our story is uniquely ours. 🌙","You make me believe in beautiful tomorrows. 🌈","I will keep listening, learning, and caring. 🫶","You are my favourite reason to smile. 😊","Simply because you are Munmun. I love you. Forever yours, Main Uddin. ❤️"
+];
+let reasonIndex=0;
+document.getElementById('reasonButton')?.addEventListener('click',()=>{
+ const text=document.getElementById('reasonText');
+ text.textContent=reasonsToLove[reasonIndex];
+ document.getElementById('reasonCount').textContent='Reason '+(reasonIndex+1)+' of 100';
+ reasonIndex=(reasonIndex+1)%reasonsToLove.length;
+ document.getElementById('reasonButton').textContent=reasonIndex===0?'Read them again 💗':'Another reason 💗';
+});
+document.querySelectorAll('.garden-rose').forEach((rose,index)=>rose.addEventListener('click',()=>{
+ rose.classList.add('bloomed');rose.textContent='🌷';
+ const count=document.querySelectorAll('.garden-rose.bloomed').length;
+ document.getElementById('gardenMessage').textContent=count===5?'Our whole garden is blooming—just like my love for you. 🌹❤️':count+' of 5 roses have bloomed. Keep going, sweetheart! 🌸';
+ showReactions(['🌹','🌷','💗'],5);
+}));
+document.getElementById('missYouButton')?.addEventListener('click',()=>{
+ const messages=['A tight virtual hug, a forehead kiss, and all my love—just for you. 🫂💋','If I were there, I would hold your hand and remind you how special you are. ❤️','Close your eyes: imagine me smiling at you and saying, “I miss you too, Munmun.” 🥺','Sending a thousand tiny kisses and one very big hug. 💞','No matter the distance, you have a warm little place in my heart. 🌙'];
+ const out=document.getElementById('missYouMessage');
+ out.textContent=messages[Math.floor(Math.random()*messages.length)];
+ showReactions(['💗','🫂','😘','💕'],18);
 });
 
 const sweetWords=["You are my favourite person. ❤️","Every day is sweeter with you. 🌷","My heart keeps choosing you. 💗"];
